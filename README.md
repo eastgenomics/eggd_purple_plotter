@@ -405,8 +405,9 @@ writes the artefacts, which are attached to the release (supply chain, CAF A4.a)
 
 Accepted exceptions live in `.trivyignore.yaml`. Each entry names its governance record
 (GOVR hazard) and has an `expired_at` date; once it passes, the release and weekly scans fail
-again. Current entries: two DOMPurify advisories in the igv.js bundle, accepted until
-2027-02-04 (GOVR-14; upgrade in #14).
+again. Current entries: three DOMPurify advisories in the igv.js bundle (GHSA-cg2g-xh64-v4q7,
+GHSA-mrv2-3pqr-j5jr and CVE-2026-144292), accepted until 2027-02-04 (GOVR-14); the upgrade to
+DOMPurify 3.5.0 or later, through a new igv.js release, is #14.
 
 What is checked for known vulnerabilities: the bundled wheels and the asset's Python packages
 (pip-audit, and Trivy through the SBOM), and the libraries igv.js bundles (Trivy, as npm

@@ -2,9 +2,11 @@
 # release and weekly scans fail again. Format: https://trivy.dev/latest/docs/configuration/filtering/
 vulnerabilities:
   # DOMPurify 3.4.11 bundled inside igv.js 3.8.3 (assets/igv.min.js). Not exploitable here: igv.js
-  # calls DOMPurify.sanitize() with default options only (no SAFE_FOR_TEMPLATES, IN_PLACE or hooks)
-  # and the viewer's CSP blocks inline script. No igv.js release has the fix yet
-  # (igvteam/igv.js#2119). Decision: GOVR-14 (H-PURPLE-001). Upgrade: #14.
+  # calls DOMPurify.sanitize() with default options only (no SAFE_FOR_TEMPLATES, IN_PLACE or hooks),
+  # no template engine compiles the sanitized output, and the viewer's CSP blocks inline script.
+  # The target is DOMPurify 3.5.0 or later, which fixes all three entries. No igv.js release has it:
+  # igvteam/igv.js#2119 (3.4.17, fixes the first two) is merged but unreleased (the latest release,
+  # 3.8.10, bundles 3.4.16), and #2137 (3.5.0) is open. Decision: GOVR-14 (H-PURPLE-001). Upgrade: #14.
   - id: GHSA-cg2g-xh64-v4q7
     purls:
       - pkg:npm/dompurify@3.4.11
@@ -14,4 +16,11 @@ vulnerabilities:
     purls:
       - pkg:npm/dompurify@3.4.11
     statement: "Risk-accepted, GOVR-14: igv.js uses no IN_PLACE mode or hooks; upgrade tracked in eggd_purple_plotter#14"
+    expired_at: 2027-02-04
+  # Published 2026-12-03 (GHSA-hrxw-jjj6-2g2j): SAFE_FOR_TEMPLATES bypass, fixed only in 3.5.0. Needs
+  # SAFE_FOR_TEMPLATES: true and a template engine that compiles the output; igv.js sets neither.
+  - id: CVE-2026-144292
+    purls:
+      - pkg:npm/dompurify@3.4.11
+    statement: "Risk-accepted, GOVR-14: igv.js sets no SAFE_FOR_TEMPLATES and compiles no templates; upgrade to DOMPurify 3.5.0 tracked in eggd_purple_plotter#14"
     expired_at: 2027-02-04
